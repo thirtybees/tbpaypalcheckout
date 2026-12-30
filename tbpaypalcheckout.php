@@ -50,7 +50,7 @@ class TbPayPalCheckout extends PaymentModule
     {
         $this->name = 'tbpaypalcheckout';
         $this->tab = 'payments_gateways';
-        $this->version = '0.0.2';
+        $this->version = '0.0.3';
         $this->author = 'thirty bees';
         $this->need_instance = 1;
         $this->bootstrap = true;
@@ -586,7 +586,7 @@ class TbPayPalCheckout extends PaymentModule
                         'desc' => $this->l('Enter your PayPal REST API Client ID from developer.paypal.com'),
                     ],
                     [
-                        'type' => 'text',
+                        'type' => 'password',
                         'label' => $this->l('Client Secret'),
                         'name' => static::INPUT_CLIENT_SECRET,
                         'size' => 80,
