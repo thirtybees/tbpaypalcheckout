@@ -20,6 +20,7 @@
 
 use Thirtybees\Module\TbPayPal\Api\PayPalAPI;
 use Thirtybees\Module\TbPayPal\Factory;
+use Thirtybees\Module\TbPayPal\PaymentReturn\PaymentReturnStatus;
 use Thirtybees\Module\TbPayPal\Settings\Settings;
 use Thirtybees\Module\TbPayPal\Logger\Logger;
 
@@ -50,7 +51,7 @@ class TbPayPalCheckout extends PaymentModule
     {
         $this->name = 'tbpaypalcheckout';
         $this->tab = 'payments_gateways';
-        $this->version = '0.0.3';
+        $this->version = '0.0.4';
         $this->author = 'thirty bees';
         $this->need_instance = 1;
         $this->bootstrap = true;
@@ -720,6 +721,7 @@ class TbPayPalCheckout extends PaymentModule
             'order_id' => (int)$order->id,
             'order_reference' => (string)$order->reference,
             'order_state' => (string)$order->getCurrentState(),
+            'tbpaypal_payment_status' => PaymentReturnStatus::fromOrder($order),
             'total_paid' => Tools::displayPrice((float)$order->total_paid, new Currency((int)$order->id_currency)),
         ]);
 
